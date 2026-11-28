@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, afterNextRender, inject, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, afterNextRender, inject, signal, DOCUMENT } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ScrollFadeDirective } from '../../directives/scroll-fade.directive';
 import { MetaService } from '../../services/meta.service';
@@ -25,6 +25,7 @@ interface HomeTimelineItem {
 })
 export class HomeComponent implements OnInit, OnDestroy {
   private meta = inject(MetaService);
+  private readonly doc = inject(DOCUMENT);
 
   readonly featuredProjects: Project[] = PROJECTS.filter(project => project.featured && project.image).slice(0, 3);
 
@@ -100,13 +101,13 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.charIndex = text.length;
       this.deleting = true;
       this.timeoutId = setTimeout(() => this.tick(), 2000);
-      document.addEventListener('visibilitychange', this.onVisibilityChange);
+      this.doc.addEventListener('visibilitychange', this.onVisibilityChange);
     });
   }
 
   ngOnDestroy(): void {
     clearTimeout(this.timeoutId);
-    document.removeEventListener('visibilitychange', this.onVisibilityChange);
+    this.doc.removeEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   toggleTypewriter(): void {
@@ -122,7 +123,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   private readonly onVisibilityChange = (): void => {
-    if (document.hidden) {
+    if (this.doc.hidden) {
       clearTimeout(this.timeoutId);
       return;
     }
@@ -132,7 +133,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   };
 
   private tick(): void {
-    if (this.userPaused || document.hidden) return;
+    if (this.userPaused || this.doc.hidden) return;
 
     const { text, highlight } = this.phrases[this.phraseIndex];
 

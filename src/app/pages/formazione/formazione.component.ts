@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, DOCUMENT } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ScrollFadeDirective } from '../../directives/scroll-fade.directive';
 import { MetaService } from '../../services/meta.service';
@@ -65,6 +65,7 @@ interface LanguageSkill {
 export class FormazioneComponent implements OnInit {
   private meta = inject(MetaService);
   private route = inject(ActivatedRoute);
+  private readonly doc = inject(DOCUMENT);
 
   showAllCerts = false;
 
@@ -81,9 +82,9 @@ export class FormazioneComponent implements OnInit {
     });
 
     this.route.fragment.subscribe(fragment => {
-      if (fragment) {
+      if (fragment && typeof document !== 'undefined') {
         setTimeout(() => {
-          document.getElementById(fragment)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          this.doc.getElementById(fragment)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 100);
       }
     });
