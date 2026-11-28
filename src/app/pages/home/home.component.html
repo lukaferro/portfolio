@@ -4,9 +4,20 @@
             <p class="subtitle">{{ 'home.subtitle' | translate }}</p>
             <h1 class="main-title">LUCA FERRO</h1>
             <h2 class="role-title">
-                <span class="visually-hidden">Full-Stack &amp; Frontend Web Developer</span>
-                <span aria-hidden="true">{{ typedBefore() }}<span class="highlight">{{ typedHighlight() }}</span>{{ typedAfter() }}<span class="blink">|</span></span>
+                <span class="visually-hidden">{{ 'home.role.sr' | translate }}</span>
+                <span class="role-line role-line-animated" aria-hidden="true">{{ typedBefore() }}<span class="highlight">{{ typedHighlight() }}</span>{{ typedAfter() }}<span class="blink">|</span></span>
+                <span class="role-line role-line-static" aria-hidden="true">{{ 'home.role.second' | translate }}</span>
             </h2>
+            @if (typewriterEnabled()) {
+                <button type="button" class="typewriter-toggle" [attr.aria-pressed]="typewriterPaused()" (click)="toggleTypewriter()">
+                    @if (typewriterPaused()) {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    } @else {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                    }
+                    <span>{{ (typewriterPaused() ? 'home.typewriter.play' : 'home.typewriter.pause') | translate }}</span>
+                </button>
+            }
             <p class="pitch">{{ 'home.pitch' | translate }}</p>
             <div class="hero-actions">
                 <a routerLink="/progetti" class="hero-btn hero-btn-primary">{{ 'home.cta_projects' | translate }}</a>
@@ -20,38 +31,106 @@
     </div>
 </section>
 
+<section class="home-featured-section" appScrollFade aria-labelledby="home-featured-title">
+    <h2 id="home-featured-title" class="section-label">{{ 'home.featured.title' | translate }}</h2>
+    <p class="section-note">{{ 'home.featured.subtitle' | translate }}</p>
+    <div class="featured-grid">
+        @for (project of featuredProjects; track project.titleKey) {
+            <article class="featured-card">
+                @if (project.image) {
+                    <img
+                        [src]="project.image.src"
+                        [attr.alt]="project.image.altKey | translate"
+                        [width]="project.image.width"
+                        [height]="project.image.height"
+                        loading="lazy"
+                        decoding="async"
+                        class="featured-image">
+                }
+                <div class="featured-body">
+                    <h3 class="featured-title">{{ project.titleKey | translate }}</h3>
+                    @if (project.summaryKey) {
+                        <p class="featured-summary">{{ project.summaryKey | translate }}</p>
+                    }
+                    <div class="featured-techs">
+                        @for (tech of project.techs.slice(0, 4); track tech) {
+                            <span class="tech-tag">{{ tech }}</span>
+                        }
+                    </div>
+                    <div class="featured-links">
+                        @for (link of project.links; track link.labelKey) {
+                            <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="section-link" [attr.aria-label]="(link.labelKey | translate) + ' – ' + (project.titleKey | translate)">{{ link.labelKey | translate }}</a>
+                        }
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+    <a routerLink="/progetti" class="section-link">{{ 'home.featured.all' | translate }}</a>
+</section>
+
 <section class="home-skills-section" appScrollFade>
     <h2 class="section-label">{{ 'competenze.technical' | translate }}</h2>
-    <ul class="home-skill-list">
-        @for (skill of topSkills; track skill.name) {
-            <li class="home-skill-item">
-                <div class="home-skill-info">
-                    <span class="home-skill-name">{{ skill.name | translate }}</span>
-                    <span class="home-skill-level">{{ skillLevelKey(skill.level) | translate }}</span>
-                </div>
-                <div class="home-skill-bar" appSkillBar aria-hidden="true">
-                    <div class="home-skill-fill" [style.--level]="skill.level + '%'" [style.background]="skill.color"></div>
-                </div>
-            </li>
+    <p class="section-note">{{ 'skills.usage.note' | translate }}</p>
+    <div class="home-skill-groups">
+        @for (group of skillGroups; track group.titleKey) {
+            <div class="home-skill-group">
+                <h3 class="home-skill-group-title">{{ group.titleKey | translate }}</h3>
+                <ul class="home-skill-chips">
+                    @for (skill of group.skills; track skill) {
+                        <li>{{ skill | translate }}</li>
+                    }
+                </ul>
+            </div>
         }
-    </ul>
+    </div>
     <a routerLink="/formazione" fragment="competenze" class="section-link">{{ 'home.view_all_skills' | translate }}</a>
+</section>
+
+<section class="home-certs-section" appScrollFade>
+    <div class="home-certs-card">
+        <div>
+            <h2 class="home-certs-title">{{ 'home.certs.title' | translate }}</h2>
+            <p class="home-certs-text">{{ 'home.certs.text' | translate }}</p>
+        </div>
+        <a routerLink="/formazione" fragment="certificazioni" class="section-link">{{ 'home.certs.link' | translate }}</a>
+    </div>
 </section>
 
 <section class="home-timeline-section" appScrollFade>
     <h2 class="section-label">{{ 'home.journey' | translate }}</h2>
-    <ol class="home-timeline">
-        @for (item of homeTimeline; track item.titleKey) {
-            <li class="home-timeline-item">
-                <div class="home-timeline-dot" aria-hidden="true"></div>
-                <div class="home-timeline-content">
-                    <span class="home-timeline-date">{{ item.dateKey | translate }}</span>
-                    <h3>{{ item.titleKey | translate }}</h3>
-                    <p>{{ item.subtitleKey | translate }}</p>
-                </div>
-            </li>
-        }
-    </ol>
+    <div class="home-timeline-blocks">
+        <div class="home-timeline-block">
+            <h3 class="home-timeline-block-title">{{ 'home.experience' | translate }}</h3>
+            <ol class="home-timeline">
+                @for (item of homeExperience; track item.titleKey) {
+                    <li class="home-timeline-item">
+                        <div class="home-timeline-dot" aria-hidden="true"></div>
+                        <div class="home-timeline-content">
+                            <span class="home-timeline-date">{{ item.dateKey | translate }}</span>
+                            <h4>{{ item.titleKey | translate }}</h4>
+                            <p>{{ item.subtitleKey | translate }}</p>
+                        </div>
+                    </li>
+                }
+            </ol>
+        </div>
+        <div class="home-timeline-block">
+            <h3 class="home-timeline-block-title">{{ 'home.education' | translate }}</h3>
+            <ol class="home-timeline">
+                @for (item of homeEducation; track item.titleKey) {
+                    <li class="home-timeline-item">
+                        <div class="home-timeline-dot" aria-hidden="true"></div>
+                        <div class="home-timeline-content">
+                            <span class="home-timeline-date">{{ item.dateKey | translate }}</span>
+                            <h4>{{ item.titleKey | translate }}</h4>
+                            <p>{{ item.subtitleKey | translate }}</p>
+                        </div>
+                    </li>
+                }
+            </ol>
+        </div>
+    </div>
     <div class="section-links">
         <a routerLink="/esperienze" class="section-link">{{ 'home.see_experience' | translate }}</a>
         <a routerLink="/formazione" fragment="educazione" class="section-link">{{ 'home.see_education' | translate }}</a>

@@ -1,15 +1,13 @@
 import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, afterNextRender, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ScrollFadeDirective } from '../../directives/scroll-fade.directive';
-import { SkillBarDirective } from '../../directives/skill-bar.directive';
 import { MetaService } from '../../services/meta.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
-import { skillLevelKey } from '../../utils/skill-level';
+import { PROJECTS, Project } from '../../data/projects';
 
-interface TopSkill {
-  name: string;
-  level: number;
-  color: string;
+interface HomeSkillGroup {
+  titleKey: string;
+  skills: string[];
 }
 
 interface HomeTimelineItem {
@@ -20,7 +18,7 @@ interface HomeTimelineItem {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterModule, ScrollFadeDirective, SkillBarDirective, TranslatePipe],
+  imports: [RouterModule, ScrollFadeDirective, TranslatePipe],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.css'
@@ -28,31 +26,42 @@ interface HomeTimelineItem {
 export class HomeComponent implements OnInit, OnDestroy {
   private meta = inject(MetaService);
 
-  readonly skillLevelKey = skillLevelKey;
+  readonly featuredProjects: Project[] = PROJECTS.filter(project => project.featured && project.image).slice(0, 3);
 
-  topSkills: TopSkill[] = [
-    { name: 'Angular', level: 90, color: '#ff9900' },
-    { name: 'TypeScript', level: 85, color: '#ff9900' },
-    { name: 'Blazor (C#)', level: 85, color: '#ff9900' },
-    { name: 'C# / .NET', level: 80, color: '#4fc3f7' },
-    { name: 'API REST', level: 85, color: '#4fc3f7' },
-    { name: 'SQL / MySQL', level: 80, color: '#81c784' },
-    { name: 'skill.a11y', level: 90, color: '#ff9900' },
-    { name: 'Git / Docker', level: 80, color: '#ce93d8' }
+  /** TODO(Luca): confermare la suddivisione uso quotidiano / usato nei progetti. */
+  readonly skillGroups: HomeSkillGroup[] = [
+    {
+      titleKey: 'skills.usage.daily',
+      skills: ['Angular', 'TypeScript', 'Blazor (C#)', 'C# / .NET', 'API REST', 'SQL / MySQL', 'skill.html5', 'skill.a11y', 'Git / GitHub']
+    },
+    {
+      titleKey: 'skills.usage.projects',
+      skills: ['Vue.js', 'React / Next.js', 'Java (OOP)', 'PHP', 'Python', 'Docker', 'Figma', 'Claude API', 'Model Context Protocol (MCP)', 'skill.nosql']
+    }
   ];
 
-  homeTimeline: HomeTimelineItem[] = [
+  readonly homeExperience: HomeTimelineItem[] = [
     { dateKey: 'esperienze.item1.date', titleKey: 'esperienze.item1.title', subtitleKey: 'esperienze.item1.subtitle' },
-    { dateKey: 'studi.item1.date', titleKey: 'studi.item1.title', subtitleKey: 'studi.item1.subtitle' },
     { dateKey: 'esperienze.item2.date', titleKey: 'esperienze.item2.title', subtitleKey: 'esperienze.item2.subtitle' },
     { dateKey: 'esperienze.item3.date', titleKey: 'esperienze.item3.title', subtitleKey: 'esperienze.item3.subtitle' },
     { dateKey: 'esperienze.item4.date', titleKey: 'esperienze.item4.title', subtitleKey: 'esperienze.item4.subtitle' }
   ];
 
+  readonly homeEducation: HomeTimelineItem[] = [
+    { dateKey: 'studi.item1.date', titleKey: 'studi.item1.title', subtitleKey: 'studi.item1.subtitle' },
+    { dateKey: 'studi.item2.date', titleKey: 'studi.item2.title', subtitleKey: 'studi.item2.subtitle' }
+  ];
+
+  /**
+   * TODO(Luca): confermare la seconda riga statica dell'hero
+   * "Full-Stack Developer · .NET & SQL" (chiave home.role.second).
+   * First phrase is also what pre-rendered HTML (and reduced-motion users) shows.
+   */
   private readonly phrases: { text: string; highlight: [number, number] }[] = [
-    { text: 'FULL-STACK DEVELOPER', highlight: [0, 10] },
     { text: 'FRONTEND DEVELOPER', highlight: [0, 8] },
-    { text: 'WEB DEVELOPER', highlight: [0, 3] }
+    { text: 'ANGULAR & BLAZOR', highlight: [0, 7] },
+    { text: 'ACCESSIBILITÀ WCAG 2.1', highlight: [0, 13] },
+    { text: 'FULL-STACK CON .NET', highlight: [0, 10] }
   ];
 
   /** Typed text split around the highlighted range, rendered without innerHTML. */
@@ -61,15 +70,19 @@ export class HomeComponent implements OnInit, OnDestroy {
   readonly typedBefore = signal('');
   readonly typedHighlight = signal('');
   readonly typedAfter = signal('');
+  /** Pause control is only offered when the animation actually runs. */
+  readonly typewriterEnabled = signal(false);
+  readonly typewriterPaused = signal(false);
   private phraseIndex = 0;
   private charIndex = 0;
   private deleting = false;
+  private userPaused = false;
   private timeoutId: ReturnType<typeof setTimeout> | undefined;
 
   ngOnInit(): void {
     this.meta.setPageMeta({
       title: 'Home',
-      description: 'Portfolio di Luca Ferro, Full-Stack & Frontend Web Developer. Sviluppo enterprise e B2B con Angular, TypeScript, Blazor, C#/.NET, API REST, SQL e accessibilità WCAG 2.1 AA.',
+      description: 'Luca Ferro, Frontend Developer con esperienza full-stack: applicazioni Angular e Blazor (C#/.NET), API REST .NET e SQL. Progetti, competenze e attestati.',
       titleKey: 'meta.home.title',
       descKey: 'meta.home.desc'
     });
@@ -83,17 +96,44 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     afterNextRender(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.typewriterEnabled.set(true);
       this.charIndex = text.length;
       this.deleting = true;
       this.timeoutId = setTimeout(() => this.tick(), 2000);
+      document.addEventListener('visibilitychange', this.onVisibilityChange);
     });
   }
 
   ngOnDestroy(): void {
     clearTimeout(this.timeoutId);
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
   }
 
+  toggleTypewriter(): void {
+    if (this.typewriterPaused()) {
+      this.userPaused = false;
+      this.typewriterPaused.set(false);
+      this.timeoutId = setTimeout(() => this.tick(), 200);
+      return;
+    }
+    this.userPaused = true;
+    this.typewriterPaused.set(true);
+    clearTimeout(this.timeoutId);
+  }
+
+  private readonly onVisibilityChange = (): void => {
+    if (document.hidden) {
+      clearTimeout(this.timeoutId);
+      return;
+    }
+    if (!this.userPaused) {
+      this.timeoutId = setTimeout(() => this.tick(), 300);
+    }
+  };
+
   private tick(): void {
+    if (this.userPaused || document.hidden) return;
+
     const { text, highlight } = this.phrases[this.phraseIndex];
 
     if (this.deleting) {
