@@ -49,12 +49,52 @@
   background: rgba(0, 0, 0, 0.2);
 }
 
+.projects-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 3rem;
+}
+
+.projects-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.group-title {
+  width: 100%;
+  max-width: 1000px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.3px;
+  margin: 0 0 1.2rem;
+  border-left: 3px solid #ff9900;
+  padding-left: 0.75rem;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
-  max-width: 900px;
+  max-width: 1000px;
   width: 100%;
+}
+
+.projects-grid-compact {
+  gap: 1rem;
+}
+
+.projects-grid-compact .card-body {
+  padding: 1.1rem 1.25rem;
+}
+
+.projects-grid-compact .card-description {
+  font-size: 0.85rem;
+}
+
+.projects-grid-compact .card-title {
+  font-size: 1.02rem;
 }
 
 .project-card {
@@ -163,6 +203,39 @@
   background: rgba(255, 255, 255, 0.08);
   color: #aaa;
   border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.badge-role {
+  background: rgba(79, 195, 247, 0.1);
+  color: #4fc3f7;
+  border: 1px solid rgba(79, 195, 247, 0.3);
+}
+
+.badge-demo {
+  background: rgba(255, 255, 255, 0.06);
+  color: #c9c9c9;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.demo-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: #a3a3a3;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.demo-note .badge {
+  flex-shrink: 0;
+}
+
+.empty-state {
+  color: #a3a3a3;
+  font-size: 0.95rem;
+  margin: 2rem 0;
 }
 
 .card-description {
