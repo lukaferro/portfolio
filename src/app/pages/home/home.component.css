@@ -40,70 +40,17 @@
 
 .role-title {
     font-size: clamp(1.8rem, 2.5vw, 2.15rem);
-    color: #fff;
+    color: #ff9900;
     font-weight: 800;
-    margin: 0.5rem 0 0.5rem 0;
+    margin: 0.5rem 0 0.4rem;
     line-height: 1.2;
 }
 
-/* Reserve the line height so the typing loop never shifts the layout */
-.role-line {
-    display: block;
-}
-
-.role-line-animated {
-    min-height: 1.2em;
-    white-space: nowrap;
-}
-
-.role-line-static {
-    font-size: 0.62em;
-    color: #b8b8b8;
-    font-weight: 600;
-    margin-top: 0.25rem;
-}
-
-.typewriter-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 32px;
-    padding: 0.25rem 0.7rem;
-    margin-bottom: 0.75rem;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 50px;
-    color: #cfcfcf;
-    font-family: inherit;
-    font-size: 0.72rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
-}
-
-.typewriter-toggle:hover {
-    border-color: #ff9900;
-    color: #ff9900;
-    background: rgba(255, 153, 0, 0.08);
-}
-
-.blink {
-    color: #ff9900;
-    margin-left: 2px;
-    animation: caret-blink 1s steps(1) infinite;
-}
-
-@keyframes caret-blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-.pitch {
+.role-tagline {
     color: #b8b8b8;
     font-size: 1.05rem;
-    line-height: 1.7;
-    margin: 0.5rem 0 2rem 0;
+    line-height: 1.65;
+    margin: 0 0 2rem;
     max-width: 540px;
 }
 
@@ -221,24 +168,13 @@
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 153, 0, 0.15);
     border-radius: 16px;
-    overflow: hidden;
-}
-
-.featured-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border-bottom: 1px solid rgba(255, 153, 0, 0.15);
-    background: #151515;
 }
 
 .featured-body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1rem 1.1rem 1.1rem;
+    padding: 1.2rem 1.15rem 1.15rem;
 }
 
 .featured-title {
@@ -404,10 +340,10 @@
 
 /* ── Home Timeline ── */
 .home-timeline-blocks {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 800px;
     width: 100%;
 }
 
@@ -484,6 +420,40 @@
     margin: 0;
 }
 
+/* Formazione: elenco semplice a tutta larghezza, senza punti né linea */
+.home-education-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.home-education-item {
+    display: grid;
+    grid-template-columns: minmax(140px, auto) 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.home-education-item:last-child {
+    border-bottom: 0;
+}
+
+.home-education-item h4 {
+    font-size: 0.95rem;
+    color: #fff;
+    font-weight: 700;
+    margin: 0 0 0.15rem;
+}
+
+.home-education-item p {
+    font-size: 0.8rem;
+    color: #a3a3a3;
+    margin: 0;
+}
+
 /* ── CTA ── */
 .cta-section {
     display: flex;
@@ -517,8 +487,8 @@
         gap: 2.5rem;
     }
 
-    .pitch {
-        margin: 0.5rem auto 1.8rem;
+    .role-tagline {
+        margin: 0 auto 1.8rem;
     }
 
     .hero-actions {
@@ -533,11 +503,6 @@
         font-size: clamp(1.5rem, 4vw, 1.95rem);
     }
 
-    .role-line-animated {
-        white-space: normal;
-        min-height: 2.4em;
-    }
-
     .featured-grid {
         grid-template-columns: 1fr;
         max-width: 520px;
@@ -545,11 +510,6 @@
 
     .home-skill-groups {
         grid-template-columns: 1fr;
-    }
-
-    .home-timeline-blocks {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
     }
 
     .home-certs-card {
@@ -587,6 +547,11 @@
         border-left: 3px solid #ff9900;
         border-radius: 0 12px 12px 0;
     }
+
+    .home-education-item {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -612,7 +577,7 @@
         height: 210px;
     }
 
-    .pitch {
+    .role-tagline {
         font-size: 0.92rem;
         line-height: 1.6;
     }
