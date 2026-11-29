@@ -76,7 +76,7 @@ export class FormazioneComponent implements OnInit {
   ngOnInit(): void {
     this.meta.setPageMeta({
       title: 'Formazione e Competenze',
-      description: 'Formazione e competenze di Luca Ferro: Angular, TypeScript, Blazor (C#), API REST .NET, SQL, accessibilità e attestati Anthropic su Claude API e Model Context Protocol.',
+      description: 'Formazione e competenze di Luca Ferro: Angular, React, TypeScript, Blazor (C#), API REST .NET, SQL, accessibilità e attestati Anthropic.',
       titleKey: 'meta.formazione.title',
       descKey: 'meta.formazione.desc'
     });
@@ -96,8 +96,8 @@ export class FormazioneComponent implements OnInit {
     {
       labelKey: 'competenze.cat.frontend',
       color: '#ff9900',
-      daily: ['Angular', 'TypeScript', 'JavaScript (ES6+)', 'Blazor (C#)', 'skill.html5', 'CSS3 / SASS', 'skill.responsive', 'skill.a11y'],
-      projects: ['Vue.js', 'skill.react']
+      daily: ['Angular', 'skill.react', 'TypeScript', 'JavaScript (ES6+)', 'Blazor (C#)', 'skill.html5', 'CSS3 / SASS', 'skill.responsive', 'skill.a11y'],
+      projects: ['Vue.js']
     },
     {
       labelKey: 'competenze.cat.backend',
@@ -115,7 +115,7 @@ export class FormazioneComponent implements OnInit {
       labelKey: 'competenze.cat.tools',
       color: '#ce93d8',
       daily: ['Git / GitHub', 'Postman', 'VS Code / Visual Studio', 'npm'],
-      projects: ['Docker', 'Claude API', 'Model Context Protocol (MCP)', 'Figma']
+      projects: ['Docker', 'Figma']
     }
   ];
 
