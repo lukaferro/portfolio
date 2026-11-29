@@ -7,13 +7,6 @@ export interface ProjectLink {
   url: string;
 }
 
-export interface ProjectImage {
-  src: string;
-  width: number;
-  height: number;
-  altKey: string;
-}
-
 export interface Project {
   /** Shown in the card's window bar; defaults to the GitHub "owner/repo" */
   repo?: string;
@@ -26,11 +19,10 @@ export interface Project {
   links: ProjectLink[];
   visibility: Visibility;
   featured?: boolean;
-  /** Omitted when the role is unknown: see TODO(Luca) notes below. */
+  /** Set to 'individual' for solo projects; omitted on team/NDA projects. */
   role?: ProjectRole;
   /** Reason shown when the project has no live demo */
   demoNoteKey?: string;
-  image?: ProjectImage;
 }
 
 export interface FilterOption {
@@ -47,11 +39,7 @@ export const FILTERS: FilterOption[] = [
   { id: 'vanilla', labelKey: 'progetti.filter.vanilla' }
 ];
 
-/**
- * Project data shared by /progetti and the home page.
- * TODO(Luca): ruolo in TaskFlow, Project Work Mona, Clay-Vue, PokeZone,
- * Simulazione Project Work e Sito Ristorante (nessun badge finché non è confermato).
- */
+/** Project data shared by /progetti and the home page. */
 export const PROJECTS: Project[] = [
   {
     titleKey: 'progetti.item9.title',
@@ -65,13 +53,7 @@ export const PROJECTS: Project[] = [
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/lukaferro/F1' },
       { labelKey: 'progetti.link.demo', url: 'https://f1-dashboard-zeta-brown.vercel.app' }
-    ],
-    image: {
-      src: 'progetti/f1.jpg',
-      width: 1280,
-      height: 800,
-      altKey: 'home.featured.f1.alt'
-    }
+    ]
   },
   {
     titleKey: 'progetti.item14.title',
@@ -85,13 +67,7 @@ export const PROJECTS: Project[] = [
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/lukaferro/manga' },
       { labelKey: 'progetti.link.demo', url: 'https://manga-sage-phi.vercel.app' }
-    ],
-    image: {
-      src: 'progetti/manga.jpg',
-      width: 1280,
-      height: 800,
-      altKey: 'home.featured.manga.alt'
-    }
+    ]
   },
   {
     titleKey: 'progetti.item8.title',
@@ -105,13 +81,7 @@ export const PROJECTS: Project[] = [
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/lukaferro/cinema' },
       { labelKey: 'progetti.link.demo', url: 'https://cinema-app-theta.vercel.app' }
-    ],
-    image: {
-      src: 'progetti/cinemahub.jpg',
-      width: 1280,
-      height: 800,
-      altKey: 'home.featured.cinema.alt'
-    }
+    ]
   },
   {
     titleKey: 'progetti.item12.title',
@@ -121,8 +91,6 @@ export const PROJECTS: Project[] = [
     categories: ['angular', 'fullstack'],
     visibility: 'public',
     featured: true,
-    // TODO(Luca): ruolo nel progetto di team
-    // TODO(Luca): screenshot del progetto per la home, se e quando la demo sarà online
     links: [
       { labelKey: 'progetti.link.github_fe', url: 'https://github.com/LucaMimmo05/taskflow-fe' },
       { labelKey: 'progetti.link.github_be', url: 'https://github.com/LucaMimmo05/taskflow-be' }
@@ -136,7 +104,6 @@ export const PROJECTS: Project[] = [
     techs: ['Angular', 'TypeScript', 'ApexCharts', 'PokéAPI'],
     categories: ['angular'],
     visibility: 'public',
-    // TODO(Luca): ruolo nel progetto di team (README con cinque sviluppatori)
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/LucaMimmo05/pokezone' },
       { labelKey: 'progetti.link.demo', url: 'https://pokezone-phi.vercel.app' }
@@ -149,7 +116,6 @@ export const PROJECTS: Project[] = [
     techs: ['Quarkus (Java)', 'Next.js', 'TypeScript', 'API REST', 'SQL'],
     categories: ['fullstack', 'react'],
     visibility: 'public',
-    // TODO(Luca): ruolo nel project work di team
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/MarcoCorradini0/Gruppo_2_PW_3' }
     ],
@@ -162,7 +128,6 @@ export const PROJECTS: Project[] = [
     techs: ['Vue 3', 'TypeScript', 'SASS', 'Custom Elements', 'Storybook'],
     categories: ['vanilla'],
     visibility: 'public',
-    // TODO(Luca): ruolo nel progetto di team (repo Byloth/clay-vue)
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/Byloth/clay-vue' },
       { labelKey: 'progetti.link.demo', url: 'https://byloth.github.io/clay-vue/' }
@@ -214,7 +179,6 @@ export const PROJECTS: Project[] = [
     techs: ['HTML5', 'CSS3', 'JavaScript'],
     categories: ['vanilla'],
     visibility: 'public',
-    // TODO(Luca): ruolo in "Simulazione Project Work"
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/lukaferro/simulazioneProjetWork' },
       { labelKey: 'progetti.link.demo', url: 'https://simulazione-projet-work.vercel.app' }
@@ -227,13 +191,12 @@ export const PROJECTS: Project[] = [
     techs: ['HTML5', 'CSS3', 'JavaScript'],
     categories: ['vanilla'],
     visibility: 'public',
-    // TODO(Luca): ruolo nel progetto "Sito Ristorante"
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/lukaferro/ristorante' },
       { labelKey: 'progetti.link.demo', url: 'https://ristorante-taupe.vercel.app' }
     ]
   },
-  // NDA projects: texts intentionally unchanged (see brief, point 2).
+  // NDA projects: texts intentionally unchanged.
   {
     repo: 'fm-group/easywebparts',
     titleKey: 'progetti.item2.title',

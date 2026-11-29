@@ -41,7 +41,7 @@ export class TranslationService {
       'nav.cv': 'CV',
 
       'meta.home.title': 'Frontend Developer (Angular · React)',
-      'meta.home.desc': 'Portfolio di Luca Ferro, Frontend Developer (Angular, React) con esperienza full-stack: API REST .NET, Blazor e SQL. Progetti, competenze e attestati.',
+      'meta.home.desc': 'Portfolio di Luca Ferro, Frontend Developer (Angular, React) con esperienza full-stack su API REST, query database, filtri e integrazione frontend-backend. Progetti, competenze e attestati.',
       'meta.formazione.title': 'Formazione e Competenze',
       'meta.formazione.desc': 'Competenze tecniche e attestati: Angular, React, TypeScript, Blazor (C#), API REST .NET, Java, SQL, accessibilità e attestati Anthropic.',
       'meta.esperienze.title': 'Esperienze',
@@ -61,10 +61,12 @@ export class TranslationService {
 
       'home.subtitle': "Hello World, I'm",
       'home.description': 'Benvenuto nel mio sito personale.',
-      'home.bio': 'Frontend Developer (Angular, React) con esperienza full-stack nello sviluppo e nella manutenzione di piattaforme web B2B e portali in produzione presso FM Group. Lavoro con Angular, React, TypeScript e Blazor (C#), con esperienza su API REST .NET, Java e database SQL. Mi occupo di accessibilità, componenti riutilizzabili e qualità del codice.',
+      'home.bio': 'Frontend Developer (Angular, React) con esperienza full-stack nello sviluppo e nella manutenzione di piattaforme web B2B e portali in produzione presso FM Group. Lavoro su interfacce responsive, componenti riutilizzabili, accessibilità e lato integrazione su API REST, query database e filtri dati.',
 
-      'home.role.title': 'Frontend Developer',
-      'home.role.tagline': 'Angular · React · Accessibilità, con esperienza full-stack su .NET e SQL',
+      'home.role.sr': 'Frontend Developer (Angular, React) con esperienza full-stack su API REST e database.',
+      'home.typewriter.pause': "Metti in pausa l'animazione",
+      'home.typewriter.play': "Riprendi l'animazione",
+      'home.pitch': 'Sviluppo interfacce web con Angular e React, curando accessibilità e componenti riutilizzabili, con esperienza full-stack su API REST, query database, filtri e integrazione frontend-backend.',
       'home.cta_projects': 'Scopri i progetti →',
       'home.featured.title': 'Progetti in evidenza',
       'home.featured.subtitle': 'Tre lavori recenti, con stack utilizzato e link al codice e alla demo.',
@@ -133,7 +135,6 @@ export class TranslationService {
       'progetti.item3.title': 'UI Component Library (Clay-Vue)',
       'progetti.item3.summary': 'Component library open-source per Vue 3, con componenti esportabili come Custom Elements.',
       'progetti.item3.desc': 'Obiettivo: Contribuire a una component library open-source per Vue 3. Scelta tecnica: componenti esportati anche come Custom Elements per poter essere usati fuori da Vue, stili in SASS con un design system condiviso e documentazione Storybook. Risultato: libreria pubblicata con API stabile per ClayButton e ClayCard, mentre gli altri componenti sono ancora in sviluppo (versione 0.1.0-dev).',
-      // TODO(Luca): se disponibile, condividere i risultati di un audit WCAG formale; i claim numerici non verificati sono stati rimossi.
       'progetti.item4.title': 'Portfolio Personale',
       'progetti.item4.summary': 'Questo sito: Angular con rendering statico, i18n italiano/inglese e CSS scritto a mano.',
       'progetti.item4.desc': 'Obiettivo: Raccontare profilo e progetti con un sito veloce e accessibile. Scelta tecnica: Angular con rendering statico (SSG) e Signals per lo stato, i18n italiano/inglese e CSS scritto a mano senza librerie UI. Risultato: questo sito, con pagine pre-renderizzate, navigazione da tastiera e rispetto di prefers-reduced-motion.',
@@ -334,7 +335,7 @@ export class TranslationService {
       'nav.cv': 'CV',
 
       'meta.home.title': 'Frontend Developer (Angular · React)',
-      'meta.home.desc': 'Portfolio of Luca Ferro, Frontend Developer (Angular, React) with full-stack experience: .NET REST APIs, Blazor and SQL. Projects, skills and attestations.',
+      'meta.home.desc': 'Portfolio of Luca Ferro, Frontend Developer (Angular, React) with full-stack experience across REST APIs, database queries, filtering and frontend-backend integration. Projects, skills and attestations.',
       'meta.formazione.title': 'Education & Skills',
       'meta.formazione.desc': 'Technical skills and attestations: Angular, React, TypeScript, Blazor (C#), .NET REST APIs, Java, SQL, accessibility and Anthropic attestations.',
       'meta.esperienze.title': 'Experience',
@@ -354,10 +355,12 @@ export class TranslationService {
 
       'home.subtitle': "Hello World, I'm",
       'home.description': 'Welcome to my personal website.',
-      'home.bio': 'Frontend Developer (Angular, React) with full-stack experience working on the development and maintenance of production B2B platforms and portals at FM Group. I work with Angular, React, TypeScript and Blazor (C#), with experience of .NET REST APIs, Java and SQL databases. I focus on accessibility, reusable components and code quality.',
+      'home.bio': 'Frontend Developer (Angular, React) with full-stack experience building and maintaining production B2B platforms and portals at FM Group. I focus on responsive interfaces, reusable components, accessibility, and backend integration across REST APIs, database queries and data filtering.',
 
-      'home.role.title': 'Frontend Developer',
-      'home.role.tagline': 'Angular · React · Accessibility, with full-stack experience in .NET and SQL',
+      'home.role.sr': 'Frontend Developer (Angular, React) with full-stack experience on REST APIs and databases.',
+      'home.typewriter.pause': 'Pause animation',
+      'home.typewriter.play': 'Resume animation',
+      'home.pitch': 'I build web interfaces with Angular and React, focusing on accessibility and reusable components, with full-stack experience across REST APIs, database queries, filtering and frontend-backend integration.',
       'home.featured.title': 'Featured projects',
       'home.featured.subtitle': 'Three recent projects, with tech stack and links to the code and live demo.',
       'home.featured.all': 'See all projects →',

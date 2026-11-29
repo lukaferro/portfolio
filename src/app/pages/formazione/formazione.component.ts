@@ -91,7 +91,6 @@ export class FormazioneComponent implements OnInit {
   }
 
   /** `name` is either a literal label or a translation key (the pipe falls back to the key). */
-  /** TODO(Luca): confermare la suddivisione uso quotidiano / usato nei progetti. */
   categories: SkillCategory[] = [
     {
       labelKey: 'competenze.cat.frontend',
@@ -149,9 +148,7 @@ export class FormazioneComponent implements OnInit {
 
   /**
    * Anthropic "Certificate of Completion" attestations.
-   * Titles are copied from the PDF certificates in /public/certificazioni/claude.
-   * TODO(Luca): completion dates are not printed on the PDFs; add them if available.
-   * TODO(Luca): official verification links (the PDFs are local copies only).
+   * Titles match the PDF certificates stored in /public/certificazioni/claude.
    */
   readonly claudeCourses: ClaudeCourse[] = [
     { title: 'Claude with the Anthropic API', url: '/certificazioni/claude/claude-anthropic-api.pdf' },
