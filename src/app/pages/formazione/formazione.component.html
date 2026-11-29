@@ -3,22 +3,29 @@
 
   <h2 id="competenze" class="section-subtitle" appScrollFade>{{ 'competenze.technical' | translate }}</h2>
 
-  <div class="skills-levels" appScrollFade>
+  <p class="section-intro" appScrollFade>{{ 'skills.usage.note' | translate }}</p>
+
+  <div class="skills-groups" appScrollFade>
     @for (cat of categories; track cat.labelKey) {
       <div class="skill-category">
         <h3 class="category-title" [style.color]="cat.color">{{ cat.labelKey | translate }}</h3>
-        <div class="skill-list">
-          @for (skill of cat.skills; track skill.name) {
-            <div class="skill-item">
-              <div class="skill-info">
-                <span class="skill-name">{{ skill.name | translate }}</span>
-                <span class="skill-level">{{ skillLevelKey(skill.level) | translate }}</span>
-              </div>
-              <div class="skill-bar" appSkillBar aria-hidden="true">
-                <div class="skill-fill" [style.--level]="skill.level + '%'" [style.background]="cat.color"></div>
-              </div>
-            </div>
-          }
+        <div class="skill-usage">
+          <div class="skill-usage-block">
+            <h4 class="skill-usage-title">{{ 'skills.usage.daily' | translate }}</h4>
+            <ul class="skill-chips">
+              @for (skill of cat.daily; track skill) {
+                <li>{{ skill | translate }}</li>
+              }
+            </ul>
+          </div>
+          <div class="skill-usage-block">
+            <h4 class="skill-usage-title">{{ 'skills.usage.projects' | translate }}</h4>
+            <ul class="skill-chips">
+              @for (skill of cat.projects; track skill) {
+                <li>{{ skill | translate }}</li>
+              }
+            </ul>
+          </div>
         </div>
       </div>
     }
@@ -48,7 +55,7 @@
     }
   </ul>
 
-  <h2 class="section-subtitle" appScrollFade>{{ 'formazione.certifications' | translate }}</h2>
+  <h2 id="certificazioni" class="section-subtitle" appScrollFade>{{ 'formazione.certifications' | translate }}</h2>
 
   <div class="certs-grid" appScrollFade>
     @for (cert of certifications; track cert.titleKey) {
@@ -79,22 +86,38 @@
                   {{ link.labelKey ? (link.labelKey | translate) : link.label }}
                 </a>
               }
-              @if (cert.extraLinks && showAllCerts) {
-                @for (extra of cert.extraLinks; track extra.url) {
-                  <a [href]="extra.url" target="_blank" rel="noopener noreferrer" class="cert-link cert-link-extra">
-                    {{ extra.labelKey ? (extra.labelKey | translate) : extra.label }}
-                  </a>
-                }
-              }
             </div>
-            @if (cert.extraLinks && cert.extraLinks.length > 0) {
-              <button type="button" class="cert-toggle-btn" (click)="toggleAllCerts()" [attr.aria-expanded]="showAllCerts">
-                {{ (showAllCerts ? 'certificazioni.show_less' : 'certificazioni.show_all') | translate }}
-              </button>
-            }
           }
         </div>
       </div>
+    }
+  </div>
+
+  <div class="cert-attestations" appScrollFade>
+    <h3 class="attestations-title">{{ 'formazione.attestati.title' | translate }}</h3>
+    <p class="attestations-note">{{ 'formazione.attestati.note' | translate }}</p>
+    <ul class="attestations-list">
+      @for (course of mainClaudeCourses; track course.url) {
+        <li class="attestation-row">
+          <span class="attestation-title">{{ course.title }}</span>
+          <a [href]="course.url" target="_blank" rel="noopener noreferrer" class="cert-link">{{ 'certificazioni.view_cert' | translate }}</a>
+        </li>
+      }
+    </ul>
+    @if (extraClaudeCourses.length > 0) {
+      @if (showAllCerts) {
+        <ul class="attestations-list">
+          @for (course of extraClaudeCourses; track course.url) {
+            <li class="attestation-row">
+              <span class="attestation-title">{{ course.title }}</span>
+              <a [href]="course.url" target="_blank" rel="noopener noreferrer" class="cert-link">{{ 'certificazioni.view_cert' | translate }}</a>
+            </li>
+          }
+        </ul>
+      }
+      <button type="button" class="cert-toggle-btn" (click)="toggleAllCerts()" [attr.aria-expanded]="showAllCerts">
+        {{ (showAllCerts ? 'certificazioni.show_less' : 'certificazioni.show_all') | translate }}
+      </button>
     }
   </div>
 

@@ -1,10 +1,8 @@
-import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, DOCUMENT } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ScrollFadeDirective } from '../../directives/scroll-fade.directive';
-import { SkillBarDirective } from '../../directives/skill-bar.directive';
 import { MetaService } from '../../services/meta.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
-import { skillLevelKey } from '../../utils/skill-level';
 
 interface TimelineItem {
   dateKey: string;
@@ -14,15 +12,13 @@ interface TimelineItem {
   pdfUrl?: string;
 }
 
-interface SkillItem {
-  name: string;
-  level: number;
-}
-
 interface SkillCategory {
   labelKey: string;
   color: string;
-  skills: SkillItem[];
+  /** Skills used on a regular basis */
+  daily: string[];
+  /** Skills used in specific projects */
+  projects: string[];
 }
 
 interface CertificationLink {
@@ -38,7 +34,12 @@ interface Certification {
   descKey: string;
   skills?: string[];
   links?: CertificationLink[];
-  extraLinks?: CertificationLink[];
+}
+
+interface ClaudeCourse {
+  /** Exact title printed on the PDF certificate */
+  title: string;
+  url: string;
 }
 
 interface SoftSkill {
@@ -56,7 +57,7 @@ interface LanguageSkill {
 
 @Component({
   selector: 'app-formazione',
-  imports: [ScrollFadeDirective, SkillBarDirective, TranslatePipe],
+  imports: [ScrollFadeDirective, TranslatePipe],
   templateUrl: './formazione.component.html',
   styleUrl: './formazione.component.css',
   changeDetection: ChangeDetectionStrategy.Eager
@@ -64,8 +65,7 @@ interface LanguageSkill {
 export class FormazioneComponent implements OnInit {
   private meta = inject(MetaService);
   private route = inject(ActivatedRoute);
-
-  readonly skillLevelKey = skillLevelKey;
+  private readonly doc = inject(DOCUMENT);
 
   showAllCerts = false;
 
@@ -76,15 +76,15 @@ export class FormazioneComponent implements OnInit {
   ngOnInit(): void {
     this.meta.setPageMeta({
       title: 'Formazione e Competenze',
-      description: 'Competenze tecniche, certificazioni e formazione: Angular, TypeScript, Blazor (C#), .NET, Java, API REST, SQL, WCAG 2.1 AA, Docker e Claude API / MCP.',
+      description: 'Formazione e competenze di Luca Ferro: Angular, React, TypeScript, Blazor (C#), API REST .NET, SQL, accessibilità e attestati Anthropic.',
       titleKey: 'meta.formazione.title',
       descKey: 'meta.formazione.desc'
     });
 
     this.route.fragment.subscribe(fragment => {
-      if (fragment) {
+      if (fragment && typeof document !== 'undefined') {
         setTimeout(() => {
-          document.getElementById(fragment)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          this.doc.getElementById(fragment)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 100);
       }
     });
@@ -95,52 +95,26 @@ export class FormazioneComponent implements OnInit {
     {
       labelKey: 'competenze.cat.frontend',
       color: '#ff9900',
-      skills: [
-        { name: 'Angular', level: 90 },
-        { name: 'TypeScript', level: 85 },
-        { name: 'JavaScript (ES6+)', level: 85 },
-        { name: 'Blazor (C#)', level: 85 },
-        { name: 'Vue.js', level: 75 },
-        { name: 'skill.html5', level: 90 },
-        { name: 'CSS3 / SASS', level: 90 },
-        { name: 'skill.responsive', level: 90 },
-        { name: 'skill.a11y', level: 90 },
-        { name: 'skill.react', level: 60 }
-      ]
+      daily: ['Angular', 'skill.react', 'TypeScript', 'JavaScript (ES6+)', 'Blazor (C#)', 'skill.html5', 'CSS3 / SASS', 'skill.responsive', 'skill.a11y'],
+      projects: ['Vue.js']
     },
     {
       labelKey: 'competenze.cat.backend',
       color: '#4fc3f7',
-      skills: [
-        { name: 'C# / .NET', level: 80 },
-        { name: 'API REST', level: 85 },
-        { name: 'Java (OOP)', level: 75 },
-        { name: 'PHP', level: 70 },
-        { name: 'Python', level: 50 }
-      ]
+      daily: ['C# / .NET', 'API REST'],
+      projects: ['Java (OOP)', 'PHP', 'Python']
     },
     {
       labelKey: 'competenze.cat.database',
       color: '#81c784',
-      skills: [
-        { name: 'skill.sql', level: 80 },
-        { name: 'MySQL', level: 80 },
-        { name: 'skill.nosql', level: 55 }
-      ]
+      daily: ['skill.sql', 'MySQL'],
+      projects: ['skill.nosql']
     },
     {
       labelKey: 'competenze.cat.tools',
       color: '#ce93d8',
-      skills: [
-        { name: 'Git / GitHub', level: 85 },
-        { name: 'Docker', level: 65 },
-        { name: 'Claude API', level: 80 },
-        { name: 'Model Context Protocol (MCP)', level: 75 },
-        { name: 'Postman', level: 80 },
-        { name: 'Figma', level: 75 },
-        { name: 'VS Code / Visual Studio', level: 85 },
-        { name: 'npm', level: 80 }
-      ]
+      daily: ['Git / GitHub', 'Postman', 'VS Code / Visual Studio', 'npm'],
+      projects: ['Docker', 'Figma']
     }
   ];
 
@@ -172,39 +146,43 @@ export class FormazioneComponent implements OnInit {
     { icon: '❤️', labelKey: 'competenze.empathy', color: '#f48fb1' }
   ];
 
+  /**
+   * Anthropic "Certificate of Completion" attestations.
+   * Titles match the PDF certificates stored in /public/certificazioni/claude.
+   */
+  readonly claudeCourses: ClaudeCourse[] = [
+    { title: 'Claude with the Anthropic API', url: '/certificazioni/claude/claude-anthropic-api.pdf' },
+    { title: 'Model Context Protocol: Advanced Topics', url: '/certificazioni/claude/mcp-advanced-topics.pdf' },
+    { title: 'Introduction to subagents', url: '/certificazioni/claude/introduction-to-subagents.pdf' },
+    { title: 'Claude Code in Action', url: '/certificazioni/claude/claude-code-in-action.pdf' },
+    { title: 'Claude with Amazon Bedrock', url: '/certificazioni/claude/claude-bedrock.pdf' },
+    { title: 'Claude with Google Vertex AI', url: '/certificazioni/claude/claude-google-cloud.pdf' },
+    { title: 'Claude 101', url: '/certificazioni/claude/claude-101.pdf' },
+    { title: 'Claude Platform 101', url: '/certificazioni/claude/claude-platform-101.pdf' },
+    { title: 'Claude Code 101', url: '/certificazioni/claude/claude-code-101.pdf' },
+    { title: 'Introduction to Claude Cowork', url: '/certificazioni/claude/intro-claude-cowork.pdf' },
+    { title: 'Introduction to Model Context Protocol', url: '/certificazioni/claude/intro-mcp.pdf' },
+    { title: 'Introduction to agent skills', url: '/certificazioni/claude/introduction-to-agent-skills.pdf' },
+    { title: 'AI Fluency: AI Capabilities & Limitations', url: '/certificazioni/claude/ai-capabilities-and-limitations.pdf' },
+    { title: 'AI Fluency: Framework & Foundations', url: '/certificazioni/claude/ai-fluency-foundations.pdf' },
+    { title: 'AI Fluency for Builders', url: '/certificazioni/claude/ai-fluency-for-builders.pdf' },
+    { title: 'AI Fluency for Small Businesses', url: '/certificazioni/claude/ai-fluency-for-small-businesses.pdf' },
+    { title: 'AI Fluency for nonprofits', url: '/certificazioni/claude/ai-fluency-for-nonprofits.pdf' },
+    { title: 'AI Fluency for educators', url: '/certificazioni/claude/ai-fluency-educators.pdf' },
+    { title: 'AI Fluency for students', url: '/certificazioni/claude/ai-fluency-students.pdf' },
+    { title: 'AI Fluency for K-12 Educators', url: '/certificazioni/claude/ai-fluency-for-k-12-educators.pdf' },
+    { title: 'Teaching the AI Fluency Framework', url: '/certificazioni/claude/teaching-ai-fluency.pdf' }
+  ];
+
+  get mainClaudeCourses(): ClaudeCourse[] {
+    return this.claudeCourses.slice(0, 6);
+  }
+
+  get extraClaudeCourses(): ClaudeCourse[] {
+    return this.claudeCourses.slice(6);
+  }
+
   certifications: Certification[] = [
-    {
-      titleKey: 'certificazioni.item4.title',
-      issuerKey: 'certificazioni.item4.issuer',
-      dateKey: 'certificazioni.item4.date',
-      descKey: 'certificazioni.item4.desc',
-      skills: ['Claude API', 'MCP', 'Subagents', 'Claude Code', 'AWS Bedrock', 'GCP Vertex AI'],
-      links: [
-        { label: 'Building with the Claude API', url: '/certificazioni/claude/claude-anthropic-api.pdf' },
-        { label: 'MCP Advanced Topics', url: '/certificazioni/claude/mcp-advanced-topics.pdf' },
-        { label: 'Introduction to Subagents', url: '/certificazioni/claude/introduction-to-subagents.pdf' },
-        { label: 'Claude Code in Action', url: '/certificazioni/claude/claude-code-in-action.pdf' },
-        { label: 'Claude in Amazon Bedrock (AWS)', url: '/certificazioni/claude/claude-bedrock.pdf' },
-        { label: 'Claude on Google Cloud (GCP)', url: '/certificazioni/claude/claude-google-cloud.pdf' }
-      ],
-      extraLinks: [
-        { label: 'Claude 101', url: '/certificazioni/claude/claude-101.pdf' },
-        { label: 'Claude Platform 101', url: '/certificazioni/claude/claude-platform-101.pdf' },
-        { label: 'Claude Code 101', url: '/certificazioni/claude/claude-code-101.pdf' },
-        { label: 'Intro Claude Cowork', url: '/certificazioni/claude/intro-claude-cowork.pdf' },
-        { label: 'Intro Model Context Protocol', url: '/certificazioni/claude/intro-mcp.pdf' },
-        { label: 'Introduction to Agent Skills', url: '/certificazioni/claude/introduction-to-agent-skills.pdf' },
-        { label: 'AI Capabilities and Limitations', url: '/certificazioni/claude/ai-capabilities-and-limitations.pdf' },
-        { label: 'AI Fluency: Foundations', url: '/certificazioni/claude/ai-fluency-foundations.pdf' },
-        { label: 'AI Fluency for Builders', url: '/certificazioni/claude/ai-fluency-for-builders.pdf' },
-        { label: 'AI Fluency for Small Businesses', url: '/certificazioni/claude/ai-fluency-for-small-businesses.pdf' },
-        { label: 'AI Fluency for Nonprofits', url: '/certificazioni/claude/ai-fluency-for-nonprofits.pdf' },
-        { label: 'AI Fluency for Educators', url: '/certificazioni/claude/ai-fluency-educators.pdf' },
-        { label: 'AI Fluency for Students', url: '/certificazioni/claude/ai-fluency-students.pdf' },
-        { label: 'AI Fluency for K-12 Educators', url: '/certificazioni/claude/ai-fluency-for-k-12-educators.pdf' },
-        { label: 'Teaching AI Fluency', url: '/certificazioni/claude/teaching-ai-fluency.pdf' }
-      ]
-    },
     {
       titleKey: 'certificazioni.item1.title',
       issuerKey: 'certificazioni.item1.issuer',

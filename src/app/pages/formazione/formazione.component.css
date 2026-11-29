@@ -151,8 +151,78 @@
   color: #ff9900;
 }
 
+/* ── Attestati Anthropic ── */
+.cert-attestations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 700px;
+  width: 100%;
+  margin-top: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.4rem 1.5rem;
+}
+
+.attestations-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+}
+
+.attestations-note {
+  font-size: 0.8rem;
+  color: #a3a3a3;
+  line-height: 1.55;
+  margin: 0 0 0.4rem;
+}
+
+.attestations-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.attestation-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.attestation-row:last-child {
+  border-bottom: none;
+}
+
+.attestation-title {
+  font-size: 0.85rem;
+  color: #ddd;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.attestation-row .cert-link {
+  flex-shrink: 0;
+}
+
 /* ── Competenze IT orizzontali ── */
-.skills-levels {
+.section-intro {
+  font-size: 0.85rem;
+  color: #a3a3a3;
+  line-height: 1.6;
+  max-width: 700px;
+  width: 100%;
+  margin: -0.5rem 0 1.5rem;
+}
+
+.skills-groups {
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -174,55 +244,45 @@
   margin: 0;
 }
 
-.skill-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+.skill-usage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.skill-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+.skill-usage-block {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
 }
 
-.skill-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.skill-usage-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a3a3a3;
+  margin: 0 0 0.6rem;
 }
 
-.skill-name {
-  font-size: 0.85rem;
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skill-chips li {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
   color: #ddd;
   font-weight: 500;
-}
-
-.skill-level {
-  font-size: 0.72rem;
-  color: #a3a3a3;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-}
-
-.skill-bar {
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 50px;
-  overflow: hidden;
-}
-
-.skill-fill {
-  height: 100%;
-  border-radius: 50px;
-  width: 0;
-  transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.skill-bar.animate .skill-fill {
-  width: var(--level);
 }
 
 /* ── Tecnologie e Concetti ── */
@@ -354,6 +414,15 @@
 
   .cert-meta {
     justify-content: center;
+  }
+
+  .skill-usage {
+    grid-template-columns: 1fr;
+  }
+
+  .attestation-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

@@ -1,15 +1,13 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, afterNextRender, inject, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, afterNextRender, inject, signal, DOCUMENT } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ScrollFadeDirective } from '../../directives/scroll-fade.directive';
-import { SkillBarDirective } from '../../directives/skill-bar.directive';
 import { MetaService } from '../../services/meta.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
-import { skillLevelKey } from '../../utils/skill-level';
+import { PROJECTS, Project, FilterId } from '../../data/projects';
 
-interface TopSkill {
-  name: string;
-  level: number;
-  color: string;
+interface HomeSkillGroup {
+  titleKey: string;
+  skills: string[];
 }
 
 interface HomeTimelineItem {
@@ -20,80 +18,132 @@ interface HomeTimelineItem {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterModule, ScrollFadeDirective, SkillBarDirective, TranslatePipe],
+  imports: [RouterModule, ScrollFadeDirective, TranslatePipe],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit, OnDestroy {
   private meta = inject(MetaService);
+  private readonly doc = inject(DOCUMENT);
 
-  readonly skillLevelKey = skillLevelKey;
+  readonly featuredProjects: Project[] = PROJECTS.filter(project => project.featured).slice(0, 3);
 
-  topSkills: TopSkill[] = [
-    { name: 'Angular', level: 90, color: '#ff9900' },
-    { name: 'TypeScript', level: 85, color: '#ff9900' },
-    { name: 'Blazor (C#)', level: 85, color: '#ff9900' },
-    { name: 'C# / .NET', level: 80, color: '#4fc3f7' },
-    { name: 'API REST', level: 85, color: '#4fc3f7' },
-    { name: 'SQL / MySQL', level: 80, color: '#81c784' },
-    { name: 'skill.a11y', level: 90, color: '#ff9900' },
-    { name: 'Git / Docker', level: 80, color: '#ce93d8' }
+  private readonly accents: Record<FilterId, string> = {
+    all: '#ff9900',
+    angular: '#ff9900',
+    react: '#61dafb',
+    blazor: '#ce93d8',
+    fullstack: '#4fc3f7',
+    vanilla: '#81c784'
+  };
+
+  readonly skillGroups: HomeSkillGroup[] = [
+    {
+      titleKey: 'skills.usage.daily',
+      skills: ['Angular', 'React / Next.js', 'TypeScript', 'Blazor (C#)', 'C# / .NET', 'API REST', 'SQL / MySQL', 'skill.html5', 'skill.a11y', 'Git / GitHub']
+    },
+    {
+      titleKey: 'skills.usage.projects',
+      skills: ['Vue.js', 'Java (OOP)', 'PHP', 'Python', 'Docker', 'Figma', 'skill.nosql']
+    }
   ];
 
-  homeTimeline: HomeTimelineItem[] = [
+  readonly homeExperience: HomeTimelineItem[] = [
     { dateKey: 'esperienze.item1.date', titleKey: 'esperienze.item1.title', subtitleKey: 'esperienze.item1.subtitle' },
-    { dateKey: 'studi.item1.date', titleKey: 'studi.item1.title', subtitleKey: 'studi.item1.subtitle' },
     { dateKey: 'esperienze.item2.date', titleKey: 'esperienze.item2.title', subtitleKey: 'esperienze.item2.subtitle' },
     { dateKey: 'esperienze.item3.date', titleKey: 'esperienze.item3.title', subtitleKey: 'esperienze.item3.subtitle' },
     { dateKey: 'esperienze.item4.date', titleKey: 'esperienze.item4.title', subtitleKey: 'esperienze.item4.subtitle' }
   ];
 
+  readonly homeEducation: HomeTimelineItem[] = [
+    { dateKey: 'studi.item1.date', titleKey: 'studi.item1.title', subtitleKey: 'studi.item1.subtitle' },
+    { dateKey: 'studi.item2.date', titleKey: 'studi.item2.title', subtitleKey: 'studi.item2.subtitle' }
+  ];
+
   private readonly phrases: { text: string; highlight: [number, number] }[] = [
-    { text: 'FULL-STACK DEVELOPER', highlight: [0, 10] },
     { text: 'FRONTEND DEVELOPER', highlight: [0, 8] },
-    { text: 'WEB DEVELOPER', highlight: [0, 3] }
+    { text: 'ANGULAR & REACT', highlight: [0, 7] },
+    { text: 'ACCESSIBILITÀ WCAG 2.1', highlight: [0, 13] },
+    { text: 'API REST & DATABASE', highlight: [0, 8] }
   ];
 
   /** Typed text split around the highlighted range, rendered without innerHTML. */
-  // Signals, not plain fields: the typing timers start in afterNextRender, which runs outside
-  // the Angular zone, so plain field updates would never be rendered.
   readonly typedBefore = signal('');
   readonly typedHighlight = signal('');
   readonly typedAfter = signal('');
+  readonly typewriterEnabled = signal(false);
+  readonly typewriterPaused = signal(false);
+
   private phraseIndex = 0;
   private charIndex = 0;
   private deleting = false;
+  private userPaused = false;
   private timeoutId: ReturnType<typeof setTimeout> | undefined;
 
-  ngOnInit(): void {
-    this.meta.setPageMeta({
-      title: 'Home',
-      description: 'Portfolio di Luca Ferro, Full-Stack & Frontend Web Developer. Sviluppo enterprise e B2B con Angular, TypeScript, Blazor, C#/.NET, API REST, SQL e accessibilità WCAG 2.1 AA.',
-      titleKey: 'meta.home.title',
-      descKey: 'meta.home.desc'
-    });
-  }
-
   constructor() {
-    // Pre-rendered HTML shows the full first phrase; the typing loop runs in the browser only
-    // (an endless timer chain would also keep pre-rendering from ever finishing).
     const { text, highlight } = this.phrases[0];
     this.setTyped(text, highlight);
 
     afterNextRender(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.typewriterEnabled.set(true);
       this.charIndex = text.length;
       this.deleting = true;
       this.timeoutId = setTimeout(() => this.tick(), 2000);
+      this.doc.addEventListener('visibilitychange', this.onVisibilityChange);
+    });
+  }
+
+  ngOnInit(): void {
+    this.meta.setPageMeta({
+      title: 'Frontend Developer (Angular · React)',
+      description: 'Portfolio di Luca Ferro, Frontend Developer (Angular, React) con esperienza full-stack su API REST, query database, filtri e integrazione frontend-backend.',
+      titleKey: 'meta.home.title',
+      descKey: 'meta.home.desc'
     });
   }
 
   ngOnDestroy(): void {
     clearTimeout(this.timeoutId);
+    this.doc.removeEventListener('visibilitychange', this.onVisibilityChange);
   }
 
+  accentOf(project: Project): string {
+    return this.accents[project.categories[0]];
+  }
+
+  repoLabel(project: Project): string {
+    if (project.repo) return project.repo;
+    const github = project.links.find(l => l.url.startsWith('https://github.com/'));
+    return github ? github.url.replace('https://github.com/', '').toLowerCase() : '';
+  }
+
+  toggleTypewriter(): void {
+    if (this.typewriterPaused()) {
+      this.userPaused = false;
+      this.typewriterPaused.set(false);
+      this.timeoutId = setTimeout(() => this.tick(), 200);
+      return;
+    }
+    this.userPaused = true;
+    this.typewriterPaused.set(true);
+    clearTimeout(this.timeoutId);
+  }
+
+  private readonly onVisibilityChange = (): void => {
+    if (this.doc.hidden) {
+      clearTimeout(this.timeoutId);
+      return;
+    }
+    if (!this.userPaused) {
+      this.timeoutId = setTimeout(() => this.tick(), 300);
+    }
+  };
+
   private tick(): void {
+    if (this.userPaused || this.doc.hidden) return;
+
     const { text, highlight } = this.phrases[this.phraseIndex];
 
     if (this.deleting) {
@@ -101,7 +151,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       if (this.charIndex < 0) {
         this.deleting = false;
         this.phraseIndex = (this.phraseIndex + 1) % this.phrases.length;
-        this.timeoutId = setTimeout(() => this.tick(), 500);
+        this.timeoutId = setTimeout(() => this.tick(), 450);
         return;
       }
     } else {
@@ -114,7 +164,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
 
     this.setTyped(text.substring(0, this.charIndex), highlight);
-    const speed = this.deleting ? 50 : 100;
+    const speed = this.deleting ? 45 : 90;
     this.timeoutId = setTimeout(() => this.tick(), speed);
   }
 

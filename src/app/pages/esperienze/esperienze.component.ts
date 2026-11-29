@@ -16,7 +16,7 @@ export class EsperienzeComponent implements OnInit {
   ngOnInit(): void {
     this.meta.setPageMeta({
       title: 'Esperienze',
-      description: 'Le mie esperienze lavorative come Frontend & Web Developer con Full-Stack Mindset presso FM Group, Link IT Europe e Camera di Commercio di Varese.',
+      description: 'Esperienze professionali di Luca Ferro come Frontend Developer (Angular, React) con esperienza full-stack presso FM Group S.r.l., Link IT Europe e Camera di Commercio di Varese.',
       titleKey: 'meta.esperienze.title',
       descKey: 'meta.esperienze.desc'
     });
