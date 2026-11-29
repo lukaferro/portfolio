@@ -235,20 +235,20 @@ export const PROJECTS: Project[] = [
   },
   // NDA projects: texts intentionally unchanged (see brief, point 2).
   {
-    repo: 'fm-group/aftersaleshub',
-    titleKey: 'progetti.item1.title',
-    descKey: 'progetti.item1.desc',
-    techs: ['Angular', 'TypeScript', 'API REST', 'Figma', 'i18n', 'WCAG 2.1 AA', 'PHP'],
-    categories: ['angular'],
-    links: [],
-    visibility: 'nda'
-  },
-  {
     repo: 'fm-group/easywebparts',
     titleKey: 'progetti.item2.title',
     descKey: 'progetti.item2.desc',
     techs: ['Blazor', 'C# / .NET', 'API REST', 'SQL', 'UI Components', 'WCAG 2.1 AA'],
     categories: ['blazor'],
+    links: [],
+    visibility: 'nda'
+  },
+  {
+    repo: 'fm-group/aftersaleshub',
+    titleKey: 'progetti.item1.title',
+    descKey: 'progetti.item1.desc',
+    techs: ['Angular', 'TypeScript', 'API REST', 'Figma', 'i18n', 'WCAG 2.1 AA', 'PHP'],
+    categories: ['angular'],
     links: [],
     visibility: 'nda'
   }
