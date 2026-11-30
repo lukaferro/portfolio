@@ -5,7 +5,7 @@
             <h1 class="main-title">LUCA FERRO</h1>
             <h2 class="role-title">
                 <span class="visually-hidden">{{ 'home.role.sr' | translate }}</span>
-                <span class="role-line-animated" aria-hidden="true">{{ typedBefore() }}<span class="highlight">{{ typedHighlight() }}</span>{{ typedAfter() }}@if (typewriterEnabled()) {<span class="blink">|</span>}</span>
+                <span class="role-line-animated" aria-hidden="true">{{ typedText() }}@if (typewriterEnabled()) {<span class="blink">|</span>}</span>
             </h2>
             @if (typewriterEnabled()) {
                 <button type="button" class="typewriter-toggle" [attr.aria-pressed]="typewriterPaused()" (click)="toggleTypewriter()">
