@@ -1,8 +1,7 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, afterNextRender, effect, inject, signal, DOCUMENT } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, afterNextRender, inject, signal, DOCUMENT } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ScrollFadeDirective } from '../../directives/scroll-fade.directive';
 import { MetaService } from '../../services/meta.service';
-import { Lang, TranslationService } from '../../services/translation.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { PROJECTS, Project, FilterId } from '../../data/projects';
 
@@ -26,7 +25,6 @@ interface HomeTimelineItem {
 })
 export class HomeComponent implements OnInit, OnDestroy {
   private meta = inject(MetaService);
-  private ts = inject(TranslationService);
   private readonly doc = inject(DOCUMENT);
 
   readonly featuredProjects: Project[] = PROJECTS.filter(project => project.homeFeatured);
@@ -63,27 +61,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     { dateKey: 'studi.item2.date', titleKey: 'studi.item2.title', subtitleKey: 'studi.item2.subtitle' }
   ];
 
-  private readonly staticPhrase: { text: string; highlight: [number, number] } = {
-    text: 'Frontend Developer',
-    highlight: [0, 8]
-  };
-
-  private readonly phrasesByLang: Record<Lang, { text: string; highlight: [number, number] }[]> = {
-    it: [
-      { text: 'Angular', highlight: [0, 7] },
-      { text: 'React', highlight: [0, 5] },
-      { text: 'Blazor', highlight: [0, 6] },
-      { text: 'Accessibilità WCAG', highlight: [0, 13] },
-      { text: 'Componenti riutilizzabili', highlight: [0, 10] }
-    ],
-    en: [
-      { text: 'Angular', highlight: [0, 7] },
-      { text: 'React', highlight: [0, 5] },
-      { text: 'Blazor', highlight: [0, 6] },
-      { text: 'WCAG Accessibility', highlight: [0, 4] },
-      { text: 'Reusable components', highlight: [0, 8] }
-    ]
-  };
+  private readonly phrases: { text: string; highlight: [number, number] }[] = [
+    { text: 'Frontend Developer', highlight: [0, 8] },
+    { text: 'Full-Stack Developer', highlight: [0, 10] },
+    { text: 'Web Developer', highlight: [0, 3] }
+  ];
 
   /** Typed text split around the highlighted range, rendered without innerHTML. */
   readonly typedBefore = signal('');
@@ -92,25 +74,15 @@ export class HomeComponent implements OnInit, OnDestroy {
   readonly typewriterEnabled = signal(false);
   readonly typewriterPaused = signal(false);
 
-  private phraseIndex = -1;
+  private phraseIndex = 0;
   private charIndex = 0;
   private deleting = false;
   private userPaused = false;
   private timeoutId: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    const { text, highlight } = this.staticPhrase;
+    const { text, highlight } = this.phrases[0];
     this.setTyped(text, highlight);
-
-    effect(() => {
-      const lang = this.ts.currentLang();
-      if (this.phraseIndex >= 0) {
-        const phrase = this.phrasesByLang[lang][this.phraseIndex];
-        this.charIndex = Math.min(this.charIndex, phrase.text.length);
-        const visible = this.userPaused ? phrase.text : phrase.text.substring(0, this.charIndex);
-        this.setTyped(visible, phrase.highlight);
-      }
-    });
 
     afterNextRender(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -125,7 +97,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.meta.setPageMeta({
       title: 'Frontend Developer (Angular · React)',
-      description: 'Luca Ferro — Frontend Developer (Angular, React), disponibile anche per ruoli full-stack. Interfacce web con Angular, React e Blazor, accessibilità, componenti riutilizzabili, API REST, database, PHP e DTO .NET.',
+      description: 'Luca Ferro — Frontend Developer (Angular, React, Blazor). Sviluppo interfacce web curando accessibilità e componenti riutilizzabili, con esperienza anche lato server su PHP e DTO .NET.',
       titleKey: 'meta.home.title',
       descKey: 'meta.home.desc'
     });
@@ -171,14 +143,13 @@ export class HomeComponent implements OnInit, OnDestroy {
   private tick(): void {
     if (this.userPaused || this.doc.hidden) return;
 
-    const phrases = this.phrasesByLang[this.ts.currentLang()];
-    const { text, highlight } = this.phraseIndex < 0 ? this.staticPhrase : phrases[this.phraseIndex];
+    const { text, highlight } = this.phrases[this.phraseIndex];
 
     if (this.deleting) {
       this.charIndex--;
       if (this.charIndex < 0) {
         this.deleting = false;
-        this.phraseIndex = (this.phraseIndex + 1) % phrases.length;
+        this.phraseIndex = (this.phraseIndex + 1) % this.phrases.length;
         this.timeoutId = setTimeout(() => this.tick(), 450);
         return;
       }

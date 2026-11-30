@@ -41,7 +41,7 @@ export class TranslationService {
       'nav.cv': 'CV',
 
       'meta.home.title': 'Frontend Developer (Angular · React)',
-      'meta.home.desc': 'Luca Ferro — Frontend Developer (Angular, React), disponibile anche per ruoli full-stack. Interfacce web con Angular, React e Blazor, accessibilità, componenti riutilizzabili, API REST, database, PHP e DTO .NET.',
+      'meta.home.desc': 'Luca Ferro — Frontend Developer (Angular, React, Blazor). Sviluppo interfacce web curando accessibilità e componenti riutilizzabili, con esperienza anche lato server su PHP e DTO .NET.',
       'meta.formazione.title': 'Formazione e Competenze',
       'meta.formazione.desc': 'Competenze tecniche e attestati: Angular, React, TypeScript, Blazor (C#), API REST .NET, Java, SQL, accessibilità e attestati Anthropic.',
       'meta.esperienze.title': 'Esperienze',
@@ -64,10 +64,10 @@ export class TranslationService {
       'home.bio': 'Frontend Developer (Angular, React) con esperienza su piattaforme web B2B e siti istituzionali presso FM Group. Lavoro su interfacce responsive, componenti riutilizzabili, accessibilità e integrazione frontend-backend.',
 
       'home.role.sr': 'Frontend Developer',
-      'home.role.fixed': 'Frontend Developer (Angular, React) · disponibile anche per ruoli full-stack',
+      'home.role.fixed': 'Angular · React · Blazor · Accessibilità',
       'home.typewriter.pause': "Metti in pausa l'animazione",
       'home.typewriter.play': "Riprendi l'animazione",
-      'home.pitch': 'Sviluppo interfacce web con Angular, React e Blazor, curando accessibilità e componenti riutilizzabili. Ho esperienza anche lato server: API REST e database nei progetti di studio, servizio PHP e DTO .NET al lavoro.',
+      'home.pitch': 'Sviluppo interfacce web con Angular, React e Blazor, curando accessibilità e componenti riutilizzabili. Lavoro anche lato server: servizio PHP e DTO .NET.',
       'home.cta_projects': 'Scopri i progetti →',
       'home.featured.title': 'Progetti in evidenza',
       'home.featured.subtitle': 'Tre progetti in evidenza, con stack utilizzato, case study e link.',
@@ -388,7 +388,7 @@ export class TranslationService {
       'nav.cv': 'CV',
 
       'meta.home.title': 'Frontend Developer (Angular · React)',
-      'meta.home.desc': 'Luca Ferro — Frontend Developer (Angular, React), also available for full-stack roles. Web interfaces with Angular, React and Blazor, accessibility, reusable components, REST APIs, databases, PHP and .NET DTOs.',
+      'meta.home.desc': 'Luca Ferro — Frontend Developer (Angular, React, Blazor). I build web interfaces focusing on accessibility and reusable components, with server-side experience on PHP and .NET DTOs.',
       'meta.formazione.title': 'Education & Skills',
       'meta.formazione.desc': 'Technical skills and attestations: Angular, React, TypeScript, Blazor (C#), .NET REST APIs, Java, SQL, accessibility and Anthropic attestations.',
       'meta.esperienze.title': 'Experience',
@@ -411,10 +411,10 @@ export class TranslationService {
       'home.bio': 'Frontend Developer (Angular, React) with experience on B2B web platforms and corporate websites at FM Group. I focus on responsive interfaces, reusable components, accessibility and frontend-backend integration.',
 
       'home.role.sr': 'Frontend Developer',
-      'home.role.fixed': 'Frontend Developer (Angular, React) · also available for full-stack roles',
+      'home.role.fixed': 'Angular · React · Blazor · Accessibility',
       'home.typewriter.pause': 'Pause animation',
       'home.typewriter.play': 'Resume animation',
-      'home.pitch': 'I build web interfaces with Angular, React and Blazor, focusing on accessibility and reusable components. I also have server-side experience: REST APIs and databases in academic projects, and a PHP service and .NET DTOs at work.',
+      'home.pitch': 'I build web interfaces with Angular, React and Blazor, focusing on accessibility and reusable components. I also work server-side: PHP service and .NET DTOs.',
       'home.featured.title': 'Featured projects',
       'home.featured.subtitle': 'Three featured projects, with tech stack, case studies and links.',
       'home.featured.all': 'See all projects →',
