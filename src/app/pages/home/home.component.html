@@ -5,7 +5,7 @@
             <h1 class="main-title">LUCA FERRO</h1>
             <h2 class="role-title">
                 <span class="visually-hidden">{{ 'home.role.sr' | translate }}</span>
-                <span class="role-line-animated" aria-hidden="true">{{ typedBefore() }}<span class="highlight">{{ typedHighlight() }}</span>{{ typedAfter() }}<span class="blink">|</span></span>
+                <span class="role-line-animated" aria-hidden="true">{{ typedText() }}@if (typewriterEnabled()) {<span class="blink">|</span>}</span>
             </h2>
             @if (typewriterEnabled()) {
                 <button type="button" class="typewriter-toggle" [attr.aria-pressed]="typewriterPaused()" (click)="toggleTypewriter()">
@@ -17,6 +17,7 @@
                     <span>{{ (typewriterPaused() ? 'home.typewriter.play' : 'home.typewriter.pause') | translate }}</span>
                 </button>
             }
+            <p class="role-fixed">{{ 'home.role.fixed' | translate }}</p>
             <p class="pitch">{{ 'home.pitch' | translate }}</p>
             <div class="hero-actions">
                 <a routerLink="/progetti" class="hero-btn hero-btn-primary">{{ 'home.cta_projects' | translate }}</a>
@@ -43,7 +44,12 @@
                     <span class="chrome-path">~/{{ repoLabel(project) }}</span>
                 </div>
                 <div class="featured-body">
-                    <h3 class="featured-title">{{ project.titleKey | translate }}</h3>
+                    <div class="featured-header">
+                        <h3 class="featured-title">{{ project.titleKey | translate }}</h3>
+                        @if (project.role === 'company') {
+                            <span class="badge-company">{{ 'progetti.role.company' | translate }}</span>
+                        }
+                    </div>
                     @if (project.summaryKey) {
                         <p class="featured-summary">{{ project.summaryKey | translate }}</p>
                     }
@@ -53,6 +59,9 @@
                         }
                     </div>
                     <div class="featured-links">
+                        @if (project.caseStudy; as cs) {
+                            <a [routerLink]="['/progetti', cs.slug]" class="featured-link" [attr.aria-label]="('progetti.link.casestudy' | translate) + ' – ' + (project.titleKey | translate)">{{ 'progetti.link.casestudy' | translate }}</a>
+                        }
                         @for (link of project.links; track link.labelKey) {
                             <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="featured-link" [attr.aria-label]="(link.labelKey | translate) + ' – ' + (project.titleKey | translate)">{{ link.labelKey | translate }}</a>
                         }

@@ -15,6 +15,18 @@
       "destination": "/progetti/index.html"
     },
     {
+      "source": "/progetti/easywebparts",
+      "destination": "/progetti/easywebparts/index.html"
+    },
+    {
+      "source": "/progetti/fm-group",
+      "destination": "/progetti/fm-group/index.html"
+    },
+    {
+      "source": "/progetti/aftersaleshub",
+      "destination": "/progetti/aftersaleshub/index.html"
+    },
+    {
       "source": "/contatti",
       "destination": "/contatti/index.html"
     },

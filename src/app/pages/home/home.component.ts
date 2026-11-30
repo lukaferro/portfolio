@@ -27,7 +27,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   private meta = inject(MetaService);
   private readonly doc = inject(DOCUMENT);
 
-  readonly featuredProjects: Project[] = PROJECTS.filter(project => project.featured).slice(0, 3);
+  readonly featuredProjects: Project[] = PROJECTS.filter(project => project.homeFeatured);
 
   private readonly accents: Record<FilterId, string> = {
     all: '#ff9900',
@@ -61,17 +61,13 @@ export class HomeComponent implements OnInit, OnDestroy {
     { dateKey: 'studi.item2.date', titleKey: 'studi.item2.title', subtitleKey: 'studi.item2.subtitle' }
   ];
 
-  private readonly phrases: { text: string; highlight: [number, number] }[] = [
-    { text: 'FRONTEND DEVELOPER', highlight: [0, 8] },
-    { text: 'ANGULAR & REACT', highlight: [0, 7] },
-    { text: 'ACCESSIBILITÀ WCAG 2.1', highlight: [0, 13] },
-    { text: 'API REST & DATABASE', highlight: [0, 8] }
+  private readonly phrases: string[] = [
+    'Frontend Developer',
+    'Full-Stack Developer',
+    'Web Developer'
   ];
 
-  /** Typed text split around the highlighted range, rendered without innerHTML. */
-  readonly typedBefore = signal('');
-  readonly typedHighlight = signal('');
-  readonly typedAfter = signal('');
+  readonly typedText = signal(this.phrases[0]);
   readonly typewriterEnabled = signal(false);
   readonly typewriterPaused = signal(false);
 
@@ -82,13 +78,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   private timeoutId: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    const { text, highlight } = this.phrases[0];
-    this.setTyped(text, highlight);
+    const initial = this.phrases[0];
 
     afterNextRender(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       this.typewriterEnabled.set(true);
-      this.charIndex = text.length;
+      this.charIndex = initial.length;
       this.deleting = true;
       this.timeoutId = setTimeout(() => this.tick(), 2000);
       this.doc.addEventListener('visibilitychange', this.onVisibilityChange);
@@ -98,7 +93,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.meta.setPageMeta({
       title: 'Frontend Developer (Angular · React)',
-      description: 'Portfolio di Luca Ferro, Frontend Developer (Angular, React) con esperienza full-stack su API REST, query database, filtri e integrazione frontend-backend.',
+      description: 'Luca Ferro — Frontend Developer (Angular, React, Blazor). Sviluppo interfacce web curando accessibilità e componenti riutilizzabili, con esperienza lato server su API REST (Java, Quarkus), PHP e DTO .NET.',
       titleKey: 'meta.home.title',
       descKey: 'meta.home.desc'
     });
@@ -144,7 +139,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   private tick(): void {
     if (this.userPaused || this.doc.hidden) return;
 
-    const { text, highlight } = this.phrases[this.phraseIndex];
+    const text = this.phrases[this.phraseIndex];
 
     if (this.deleting) {
       this.charIndex--;
@@ -163,14 +158,8 @@ export class HomeComponent implements OnInit, OnDestroy {
       }
     }
 
-    this.setTyped(text.substring(0, this.charIndex), highlight);
+    this.typedText.set(text.substring(0, this.charIndex));
     const speed = this.deleting ? 45 : 90;
     this.timeoutId = setTimeout(() => this.tick(), speed);
-  }
-
-  private setTyped(visible: string, [start, end]: [number, number]): void {
-    this.typedBefore.set(visible.substring(0, start));
-    this.typedHighlight.set(visible.substring(start, end));
-    this.typedAfter.set(visible.substring(end));
   }
 }

@@ -1,10 +1,25 @@
 export type Visibility = 'public' | 'private' | 'nda';
 export type FilterId = 'all' | 'angular' | 'react' | 'blazor' | 'fullstack' | 'vanilla';
-export type ProjectRole = 'individual' | 'team';
+export type ProjectRole = 'individual' | 'team' | 'company';
 
 export interface ProjectLink {
   labelKey: string;
   url: string;
+}
+
+export interface CaseStudySection {
+  headingKey: string;
+  bodyKey?: string;
+  listKeys?: string[];
+}
+
+export interface CaseStudy {
+  slug: string;
+  titleKey: string;
+  metaDescKey: string;
+  sections: CaseStudySection[];
+  statusKey?: string;
+  externalLink?: ProjectLink;
 }
 
 export interface Project {
@@ -19,10 +34,14 @@ export interface Project {
   links: ProjectLink[];
   visibility: Visibility;
   featured?: boolean;
-  /** Set to 'individual' for solo projects; omitted on team/NDA projects. */
+  /** Shown in the 3-card "Progetti in evidenza" section on the home page */
+  homeFeatured?: boolean;
+  /** 'individual' for solo projects, 'company' for work projects */
   role?: ProjectRole;
   /** Reason shown when the project has no live demo */
   demoNoteKey?: string;
+  /** Dedicated case study detail page (/progetti/:slug) */
+  caseStudy?: CaseStudy;
 }
 
 export interface FilterOption {
@@ -39,8 +58,142 @@ export const FILTERS: FilterOption[] = [
   { id: 'vanilla', labelKey: 'progetti.filter.vanilla' }
 ];
 
-/** Project data shared by /progetti and the home page. */
+/** Project data shared by /progetti, /progetti/:slug and the home page. */
 export const PROJECTS: Project[] = [
+  {
+    repo: 'fm-group/easywebparts',
+    titleKey: 'progetti.item2.title',
+    summaryKey: 'progetti.item2.summary',
+    descKey: 'progetti.item2.desc',
+    techs: ['Blazor', '.NET 8', 'C#', 'DTO', 'CSS3', 'UI Components'],
+    categories: ['blazor'],
+    visibility: 'nda',
+    featured: true,
+    homeFeatured: true,
+    role: 'company',
+    links: [],
+    caseStudy: {
+      slug: 'easywebparts',
+      titleKey: 'casestudy.easywebparts.title',
+      metaDescKey: 'casestudy.easywebparts.meta_desc',
+      sections: [
+        {
+          headingKey: 'casestudy.section.context',
+          bodyKey: 'casestudy.easywebparts.context'
+        },
+        {
+          headingKey: 'casestudy.section.role',
+          bodyKey: 'casestudy.easywebparts.role'
+        },
+        {
+          headingKey: 'casestudy.section.built',
+          listKeys: [
+            'casestudy.easywebparts.built.1',
+            'casestudy.easywebparts.built.2',
+            'casestudy.easywebparts.built.3',
+            'casestudy.easywebparts.built.4',
+            'casestudy.easywebparts.built.5',
+            'casestudy.easywebparts.built.6'
+          ]
+        },
+        {
+          headingKey: 'casestudy.section.evolution',
+          listKeys: [
+            'casestudy.easywebparts.tech.1',
+            'casestudy.easywebparts.tech.2',
+            'casestudy.easywebparts.tech.3'
+          ]
+        }
+      ],
+      statusKey: 'casestudy.easywebparts.status'
+    }
+  },
+  {
+    repo: 'fm-group/fmgsrl.com',
+    titleKey: 'progetti.item15.title',
+    summaryKey: 'progetti.item15.summary',
+    descKey: 'progetti.item15.desc',
+    techs: ['Angular', 'TypeScript', 'Figma', 'i18n', 'PHP', 'reCAPTCHA v3'],
+    categories: ['angular'],
+    visibility: 'public',
+    featured: true,
+    homeFeatured: true,
+    role: 'company',
+    links: [
+      { labelKey: 'progetti.link.site', url: 'https://www.fmgsrl.com/' }
+    ],
+    caseStudy: {
+      slug: 'fm-group',
+      titleKey: 'casestudy.fmgroup.title',
+      metaDescKey: 'casestudy.fmgroup.meta_desc',
+      sections: [
+        {
+          headingKey: 'casestudy.section.context',
+          bodyKey: 'casestudy.fmgroup.context'
+        },
+        {
+          headingKey: 'casestudy.section.role',
+          bodyKey: 'casestudy.fmgroup.role'
+        },
+        {
+          headingKey: 'casestudy.fmgroup.contact.heading',
+          bodyKey: 'casestudy.fmgroup.contact.body'
+        },
+        {
+          headingKey: 'casestudy.fmgroup.i18n.heading',
+          bodyKey: 'casestudy.fmgroup.i18n.body'
+        },
+        {
+          headingKey: 'casestudy.fmgroup.design.heading',
+          bodyKey: 'casestudy.fmgroup.design.body'
+        },
+        {
+          headingKey: 'casestudy.fmgroup.speed.heading',
+          bodyKey: 'casestudy.fmgroup.speed.body'
+        }
+      ],
+      externalLink: {
+        labelKey: 'progetti.link.site',
+        url: 'https://www.fmgsrl.com/'
+      }
+    }
+  },
+  {
+    repo: 'fm-group/aftersaleshub',
+    titleKey: 'progetti.item1.title',
+    summaryKey: 'progetti.item1.summary',
+    descKey: 'progetti.item1.desc',
+    techs: ['Angular', 'TypeScript', 'SSR', 'i18n', 'PHP'],
+    categories: ['angular'],
+    visibility: 'nda',
+    featured: true,
+    role: 'company',
+    links: [],
+    caseStudy: {
+      slug: 'aftersaleshub',
+      titleKey: 'casestudy.aftersaleshub.title',
+      metaDescKey: 'casestudy.aftersaleshub.meta_desc',
+      sections: [
+        {
+          headingKey: 'casestudy.section.context',
+          bodyKey: 'casestudy.aftersaleshub.context'
+        },
+        {
+          headingKey: 'casestudy.section.role',
+          bodyKey: 'casestudy.aftersaleshub.role'
+        },
+        {
+          headingKey: 'casestudy.section.includes',
+          bodyKey: 'casestudy.aftersaleshub.includes'
+        },
+        {
+          headingKey: 'casestudy.section.tech',
+          bodyKey: 'casestudy.aftersaleshub.tech'
+        }
+      ],
+      statusKey: 'casestudy.aftersaleshub.status'
+    }
+  },
   {
     titleKey: 'progetti.item9.title',
     summaryKey: 'progetti.item9.summary',
@@ -49,6 +202,7 @@ export const PROJECTS: Project[] = [
     categories: ['angular'],
     visibility: 'public',
     featured: true,
+    homeFeatured: true,
     role: 'individual',
     links: [
       { labelKey: 'progetti.link.github', url: 'https://github.com/lukaferro/F1' },
@@ -90,7 +244,6 @@ export const PROJECTS: Project[] = [
     techs: ['Angular', 'Quarkus (Java)', 'MongoDB', 'JWT', 'API REST'],
     categories: ['angular', 'fullstack'],
     visibility: 'public',
-    featured: true,
     links: [
       { labelKey: 'progetti.link.github_fe', url: 'https://github.com/LucaMimmo05/taskflow-fe' },
       { labelKey: 'progetti.link.github_be', url: 'https://github.com/LucaMimmo05/taskflow-be' }
@@ -195,24 +348,13 @@ export const PROJECTS: Project[] = [
       { labelKey: 'progetti.link.github', url: 'https://github.com/lukaferro/ristorante' },
       { labelKey: 'progetti.link.demo', url: 'https://ristorante-taupe.vercel.app' }
     ]
-  },
-  // NDA projects: texts intentionally unchanged.
-  {
-    repo: 'fm-group/easywebparts',
-    titleKey: 'progetti.item2.title',
-    descKey: 'progetti.item2.desc',
-    techs: ['Blazor', 'C# / .NET', 'API REST', 'SQL', 'UI Components', 'WCAG 2.1 AA'],
-    categories: ['blazor'],
-    links: [],
-    visibility: 'nda'
-  },
-  {
-    repo: 'fm-group/aftersaleshub',
-    titleKey: 'progetti.item1.title',
-    descKey: 'progetti.item1.desc',
-    techs: ['Angular', 'TypeScript', 'API REST', 'Figma', 'i18n', 'WCAG 2.1 AA', 'PHP'],
-    categories: ['angular'],
-    links: [],
-    visibility: 'nda'
   }
 ];
+
+export const CASE_STUDY_SLUGS: string[] = PROJECTS
+  .map(p => p.caseStudy?.slug)
+  .filter((slug): slug is string => Boolean(slug));
+
+export function findProjectBySlug(slug: string): Project | undefined {
+  return PROJECTS.find(p => p.caseStudy?.slug === slug);
+}

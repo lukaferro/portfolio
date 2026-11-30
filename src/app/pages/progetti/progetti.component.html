@@ -31,7 +31,9 @@
             <div class="card-body">
               <div class="card-header">
                 <h3 class="card-title">{{ project.titleKey | translate }}</h3>
-                @if (project.visibility === 'nda') {
+                @if (project.role === 'company') {
+                  <span class="badge badge-company">{{ 'progetti.role.company' | translate }}</span>
+                } @else if (project.visibility === 'nda') {
                   <span class="badge badge-nda">{{ 'progetti.badge.nda' | translate }}</span>
                 } @else if (project.visibility === 'private') {
                   <span class="badge badge-private">{{ 'progetti.badge.private' | translate }}</span>
@@ -52,8 +54,11 @@
                   <span>{{ project.demoNoteKey | translate }}</span>
                 </p>
               }
-              @if (project.links.length > 0) {
+              @if (project.caseStudy || project.links.length > 0) {
                 <div class="card-links">
+                  @if (project.caseStudy; as cs) {
+                    <a [routerLink]="['/progetti', cs.slug]" class="card-link" [attr.aria-label]="('progetti.link.casestudy' | translate) + ' – ' + (project.titleKey | translate)">{{ 'progetti.link.casestudy' | translate }}</a>
+                  }
                   @for (link of project.links; track link.labelKey) {
                     <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="card-link" [attr.aria-label]="(link.labelKey | translate) + ' – ' + (project.titleKey | translate)">{{ link.labelKey | translate }}</a>
                   }
