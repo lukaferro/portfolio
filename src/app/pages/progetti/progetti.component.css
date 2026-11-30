@@ -193,6 +193,12 @@
   flex-shrink: 0;
 }
 
+.badge-company {
+  background: rgba(255, 153, 0, 0.14);
+  color: #ffbe55;
+  border: 1px solid rgba(255, 153, 0, 0.35);
+}
+
 .badge-nda {
   background: rgba(255, 68, 68, 0.15);
   color: #ff6b6b;

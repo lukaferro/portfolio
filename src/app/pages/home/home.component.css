@@ -292,11 +292,30 @@
   padding: 1.25rem 1.2rem 1.15rem;
 }
 
+.featured-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin-bottom: 0.45rem;
+}
+
 .featured-title {
   font-size: 1.08rem;
   font-weight: 800;
   color: #fff;
-  margin: 0 0 0.45rem;
+  margin: 0;
+}
+
+.badge-company {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 0.18rem 0.45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  background: rgba(255, 153, 0, 0.14);
+  color: #ffbe55;
+  border: 1px solid rgba(255, 153, 0, 0.35);
 }
 
 .featured-summary {

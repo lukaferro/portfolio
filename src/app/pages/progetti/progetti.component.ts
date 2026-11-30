@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { ScrollFadeDirective } from '../../directives/scroll-fade.directive';
 import { MetaService } from '../../services/meta.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
@@ -12,7 +13,7 @@ interface ProjectGroup {
 
 @Component({
   selector: 'app-progetti',
-  imports: [ScrollFadeDirective, TranslatePipe],
+  imports: [RouterModule, ScrollFadeDirective, TranslatePipe],
   templateUrl: './progetti.component.html',
   styleUrl: './progetti.component.css',
   changeDetection: ChangeDetectionStrategy.Eager
@@ -28,7 +29,7 @@ export class ProgettiComponent implements OnInit {
   ngOnInit(): void {
     this.meta.setPageMeta({
       title: 'Progetti',
-      description: 'Progetti di Luca Ferro: dashboard Angular, applicazioni Next.js, una UI component library Vue e un gestionale full-stack con Quarkus e MongoDB.',
+      description: 'Progetti e case study di Luca Ferro: EasyWebParts (Blazor), sito vetrina FM Group e Aftersaleshub (Angular), dashboard F1, applicazioni Next.js e progetti full-stack.',
       titleKey: 'meta.progetti.title',
       descKey: 'meta.progetti.desc'
     });

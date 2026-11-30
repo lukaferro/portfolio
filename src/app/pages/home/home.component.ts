@@ -27,7 +27,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   private meta = inject(MetaService);
   private readonly doc = inject(DOCUMENT);
 
-  readonly featuredProjects: Project[] = PROJECTS.filter(project => project.featured).slice(0, 3);
+  readonly featuredProjects: Project[] = PROJECTS.filter(project => project.homeFeatured);
 
   private readonly accents: Record<FilterId, string> = {
     all: '#ff9900',
