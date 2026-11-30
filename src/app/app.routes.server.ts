@@ -1,4 +1,5 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
+import { CASE_STUDY_SLUGS } from './data/projects';
 
 /**
  * Static site generation: every real page is pre-rendered to its own HTML file at build time,
@@ -10,6 +11,13 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'formazione', renderMode: RenderMode.Prerender },
   { path: 'esperienze', renderMode: RenderMode.Prerender },
   { path: 'progetti', renderMode: RenderMode.Prerender },
+  {
+    path: 'progetti/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      return CASE_STUDY_SLUGS.map(slug => ({ slug }));
+    }
+  },
   { path: 'contatti', renderMode: RenderMode.Prerender },
   { path: 'card', renderMode: RenderMode.Client },
   { path: 'connect', renderMode: RenderMode.Client },

@@ -1,0 +1,75 @@
+@if (project && project.caseStudy; as cs) {
+  <section class="page-section case-study-page" [style.--accent]="accentOf(project)">
+    <div class="case-study-shell">
+      <nav class="case-study-nav" [attr.aria-label]="'casestudy.back' | translate">
+        <a routerLink="/progetti" class="back-link">{{ 'casestudy.back' | translate }}</a>
+      </nav>
+
+      <article class="case-study-article">
+        <div class="card-chrome" aria-hidden="true">
+          <span class="chrome-dots"><span></span><span></span><span></span></span>
+          <span class="chrome-path">~/{{ project.repo }}</span>
+          @if (project.visibility !== 'public') {
+            <svg class="chrome-lock" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          }
+        </div>
+
+        <div class="case-study-content">
+          <header class="case-study-header">
+            @if (project.role === 'company') {
+              <span class="badge badge-company">{{ 'progetti.role.company' | translate }}</span>
+            }
+            <h1 class="case-study-title">{{ cs.titleKey | translate }}</h1>
+            <ul class="case-study-techs" [attr.aria-label]="'casestudy.section.stack' | translate">
+              @for (tech of project.techs; track tech) {
+                <li class="tech-tag">{{ tech }}</li>
+              }
+            </ul>
+          </header>
+
+          <div class="case-study-sections">
+            @for (section of cs.sections; track section.headingKey) {
+              <section class="cs-section">
+                <h2 class="cs-heading">{{ section.headingKey | translate }}</h2>
+                @if (section.bodyKey) {
+                  <p class="cs-text">{{ section.bodyKey | translate }}</p>
+                }
+                @if (section.listKeys && section.listKeys.length > 0) {
+                  <ul class="cs-list">
+                    @for (itemKey of section.listKeys; track itemKey) {
+                      <li>{{ itemKey | translate }}</li>
+                    }
+                  </ul>
+                }
+              </section>
+            }
+
+            @if (cs.statusKey) {
+              <section class="cs-section cs-status">
+                <h2 class="cs-heading">{{ 'casestudy.section.status' | translate }}</h2>
+                <p class="cs-text">{{ cs.statusKey | translate }}</p>
+              </section>
+            }
+
+            @if (cs.externalLink) {
+              <section class="cs-section cs-link-section">
+                <h2 class="cs-heading">{{ 'casestudy.section.link' | translate }}</h2>
+                <a
+                  [href]="cs.externalLink.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="external-cta">
+                  {{ cs.externalLink.labelKey | translate }}
+                </a>
+              </section>
+            }
+          </div>
+        </div>
+      </article>
+
+      <div class="case-study-footer">
+        <a routerLink="/progetti" class="back-link">{{ 'casestudy.back' | translate }}</a>
+      </div>
+    </div>
+  </section>
+}

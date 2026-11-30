@@ -23,6 +23,11 @@ export const routes: Routes = [
       loadComponent: () => import('./pages/progetti/progetti.component').then(c => c.ProgettiComponent),
       canActivate: [siteAccessFromCardGuard]
     },
+    {
+      path: 'progetti/:slug',
+      loadComponent: () => import('./pages/case-study/case-study.component').then(c => c.CaseStudyComponent),
+      canActivate: [siteAccessFromCardGuard]
+    },
     { 
       path: 'contatti', 
       loadComponent: () => import('./pages/contatti/contatti.component').then(c => c.ContattiComponent),
