@@ -89,6 +89,14 @@
   background: rgba(255, 153, 0, 0.08);
 }
 
+.role-fixed {
+  color: #e6e6e6;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 0.85rem;
+}
+
 .pitch {
   color: #c2c2c2;
   font-size: 1.02rem;
@@ -612,7 +620,7 @@
 
   .role-line-animated {
     white-space: normal;
-    min-height: 2.4em;
+    min-height: 2.5em;
   }
 
   .pitch {

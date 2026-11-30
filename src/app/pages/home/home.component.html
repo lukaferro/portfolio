@@ -5,7 +5,7 @@
             <h1 class="main-title">LUCA FERRO</h1>
             <h2 class="role-title">
                 <span class="visually-hidden">{{ 'home.role.sr' | translate }}</span>
-                <span class="role-line-animated" aria-hidden="true">{{ typedBefore() }}<span class="highlight">{{ typedHighlight() }}</span>{{ typedAfter() }}<span class="blink">|</span></span>
+                <span class="role-line-animated" aria-hidden="true">{{ typedBefore() }}<span class="highlight">{{ typedHighlight() }}</span>{{ typedAfter() }}@if (typewriterEnabled()) {<span class="blink">|</span>}</span>
             </h2>
             @if (typewriterEnabled()) {
                 <button type="button" class="typewriter-toggle" [attr.aria-pressed]="typewriterPaused()" (click)="toggleTypewriter()">
@@ -17,6 +17,7 @@
                     <span>{{ (typewriterPaused() ? 'home.typewriter.play' : 'home.typewriter.pause') | translate }}</span>
                 </button>
             }
+            <p class="role-fixed">{{ 'home.role.fixed' | translate }}</p>
             <p class="pitch">{{ 'home.pitch' | translate }}</p>
             <div class="hero-actions">
                 <a routerLink="/progetti" class="hero-btn hero-btn-primary">{{ 'home.cta_projects' | translate }}</a>
